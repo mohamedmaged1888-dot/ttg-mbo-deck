@@ -8,11 +8,43 @@ var stage = document.getElementById('stage');
 var cur = 0, step = 0, built = [];
 
 /* ---------- scale ---------- */
+var MOB = false;
+function isPhone(){
+  return window.innerWidth <= 900 && window.innerHeight > window.innerWidth * 1.05;
+}
 function fit(){
+  if (MOB){ stage.style.transform = 'none'; return; }
   var s = Math.min(window.innerWidth/1600, window.innerHeight/900);
   stage.style.transform = 'scale(' + s + ')';
 }
-window.addEventListener('resize', fit);
+function setMode(){
+  var m = isPhone();
+  if (m === MOB) return;
+  MOB = m;
+  document.documentElement.classList.toggle('mobile', m);
+  fit();
+  if (built.length){
+    var i = cur; cur = -1; step = 0;
+    go(i < 0 ? 0 : i, 1);
+  }
+  if (MOB) mountMobile();
+}
+window.addEventListener('resize', function(){ fit(); setMode(); });
+window.addEventListener('orientationchange', function(){ setTimeout(function(){ fit(); setMode(); }, 120); });
+
+function mountMobile(){
+  var nav = document.getElementById('nav');
+  if (nav && !document.getElementById('mnotes')){
+    var b = document.createElement('button');
+    b.id = 'mnotes'; b.type = 'button'; b.textContent = 'Notes';
+    b.onclick = function(){
+      var n = document.getElementById('notes');
+      n.classList.toggle('open');
+      if (n.classList.contains('open')) n.scrollTop = 0;
+    };
+    nav.appendChild(b);
+  }
+}
 
 /* ---------- build ---------- */
 function esc(s){ return s == null ? '' : s; }
@@ -113,6 +145,12 @@ function animIn(el, sl, dir, morph, tNew){
     if (tNew) gsap.set(tNew, {clearProps:'transform'});
     countUp(); return;
   }
+  if (MOB){
+    var mtl = gsap.timeline();
+    mtl.fromTo(el, {opacity:0, y:26}, {opacity:1, y:0, duration:.34, ease:'power2.out'});
+    mtl.add(countUp, .2);
+    return;
+  }
   var tl = gsap.timeline(); window._tl = tl;
   var nodes = el.querySelectorAll('.bd > *:not(.st), .hero .inner > *'), kids = [];
   for (var i = 0; i < nodes.length; i++){ if (nodes[i] !== tNew) kids.push(nodes[i]); }
@@ -181,6 +219,10 @@ function go(n, dir){
   document.getElementById('bar').firstElementChild.style.width = ((cur+1)/SLIDES.length*100) + '%';
   document.getElementById('notes-body').innerHTML = '<h5>Speaker notes · ' + (cur+1) + ' · ' + (SLIDES[cur].ov||'').replace(/<[^>]+>/g,'') + '</h5>' + (SLIDES[cur].notes || '<p>No notes for this slide.</p>');
   document.getElementById('notes-body').scrollTop = 0;
+  if (MOB){
+    window.scrollTo(0, 0);
+    var np = document.getElementById('notes'); if (np) np.classList.remove('open');
+  }
   try { history.replaceState(null,'','#s=' + (cur+1)); } catch(e){}
 }
 
@@ -392,9 +434,31 @@ document.getElementById('ovg').addEventListener('click', function(e){
 
 window.__deck = {go:function(n,d){go(n,d);}, cur:function(){return cur;}, built:function(){return built;}};
 
+/* ---------- touch navigation ---------- */
+(function(){
+  var y0 = null, x0 = null;
+  document.addEventListener('touchstart', function(e){
+    if (!MOB || e.touches.length !== 1) return;
+    y0 = e.touches[0].clientY; x0 = e.touches[0].clientX;
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (!MOB || y0 === null) return;
+    var t = e.changedTouches[0], dy = t.clientY - y0, dx = t.clientX - x0;
+    y0 = null; x0 = null;
+    if (Math.abs(dy) < 70 || Math.abs(dx) > Math.abs(dy)) return;
+    var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+    var atTop = window.scrollY <= 8;
+    if (dy < 0 && atBottom) next();
+    else if (dy > 0 && atTop) prev();
+  }, {passive:true});
+})();
+
 /* ---------- boot ---------- */
 build();
+MOB = isPhone();
+document.documentElement.classList.toggle('mobile', MOB);
 fit();
+if (MOB) mountMobile();
 var m = /#s=(\d+)/.exec(location.hash);
 var start = m ? Math.max(0, Math.min(SLIDES.length-1, parseInt(m[1],10)-1)) : 0;
 cur = -1;
