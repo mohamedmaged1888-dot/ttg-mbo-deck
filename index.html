@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Management by Objectives · TTG</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div id="stage"></div>
+<div id="bar"><i></i></div>
+<div id="hint"><b>&rarr;</b> next &nbsp; <b>&larr;</b> back &nbsp; <b>O</b> slides &nbsp; <b>S</b> notes &nbsp; <b>F</b> full screen &nbsp; <b>R</b> replay</div>
+<div id="nav">
+  <button id="bp" aria-label="Previous slide">&#8592;</button>
+  <button id="bn" aria-label="Next slide">&#8594;</button>
+</div>
+<div id="notes"><div class="in" id="notes-body"></div></div>
+<div id="ov"><h5>All slides &middot; press O or Esc to close</h5><div id="ovg"></div></div>
+<script src="vendor.js"></script>
+<script src="slides.js"></script>
+<script src="app.js"></script>
+<script>
+document.getElementById('bn').onclick=function(){document.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight'}))};
+document.getElementById('bp').onclick=function(){document.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft'}))};
+</script>
+</body>
+</html>
