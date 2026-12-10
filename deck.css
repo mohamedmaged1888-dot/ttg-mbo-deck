@@ -168,6 +168,10 @@ html.mobile .slide .ring .u{font-size:12px!important;margin-top:6px}
 html.mobile .slide [style*="font-size:10"]{font-size:13px!important}
 html.mobile .slide [style*="width:400px"]{width:auto!important}
 html.mobile .slide [style*="min-width"]{min-width:0!important}
+html.mobile #nav{padding:10px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
+html.mobile #nav button{flex:1 1 0;min-width:0;padding:0 8px;font-size:18px}
+html.mobile #nav button#mnotes{flex:0 0 auto;padding:0 12px;font-size:14px}
+html.mobile #nav button#bp,html.mobile #nav button#bn{font-size:22px}
 
 .st{opacity:0;transform:translateY(14px)}
 .st.on{opacity:1;transform:none;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.3,1)}
