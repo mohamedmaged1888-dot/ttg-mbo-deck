@@ -22,6 +22,7 @@ function setMode(){
   if (m === MOB) return;
   MOB = m;
   document.documentElement.classList.toggle('mobile', m);
+  if (!m) demobilize();
   fit();
   if (built.length){
     var i = cur; cur = -1; step = 0;
@@ -29,9 +30,39 @@ function setMode(){
   }
   if (MOB) mountMobile();
 }
-window.addEventListener('resize', function(){ fit(); setMode(); });
+window.addEventListener('resize', function(){ fit(); setMode(); if (MOB) barMetrics(); });
 window.addEventListener('orientationchange', function(){ setTimeout(function(){ fit(); setMode(); }, 120); });
 
+function barMetrics(){
+  var nav = document.getElementById('nav');
+  if (!nav) return;
+  var h = Math.round(nav.getBoundingClientRect().height);
+  if (h > 0) document.documentElement.style.setProperty('--barh', h + 'px');
+}
+function mobilize(){
+  var els = document.querySelectorAll('.slide *');
+  for (var i = 0; i < els.length; i++){
+    var el = els[i], st = el.style;
+    if (!st) continue;
+    if (el.closest && el.closest('.ring')) continue;
+    if (!el.__mo) el.__mo = {w: st.width, h: st.height, mw: st.minWidth, fx: st.flex};
+    var d = st.display || getComputedStyle(el).display;
+    if (d === 'flex' || d === 'grid' || d === 'inline-flex' || d === 'inline-grid') el.classList.add('mcol');
+    if (st.width && st.width.indexOf('%') > -1) st.width = 'auto';
+    if (st.height && /px$/.test(st.height)) st.height = 'auto';
+    if (st.minWidth && /px$/.test(st.minWidth)) st.minWidth = '0';
+    if (st.flex && st.flex !== 'none') st.flex = 'none';
+  }
+}
+function demobilize(){
+  var els = document.querySelectorAll('.slide *');
+  for (var i = 0; i < els.length; i++){
+    var el = els[i], o = el.__mo;
+    if (!o) continue;
+    el.style.width = o.w; el.style.height = o.h; el.style.minWidth = o.mw; el.style.flex = o.fx;
+    el.classList.remove('mcol'); el.__mo = null;
+  }
+}
 function mountMobile(){
   var nav = document.getElementById('nav');
   if (nav && !document.getElementById('mnotes')){
@@ -44,6 +75,9 @@ function mountMobile(){
     };
     nav.appendChild(b);
   }
+  mobilize(); barMetrics();
+  setTimeout(barMetrics, 120);
+  setTimeout(function(){ mobilize(); barMetrics(); }, 600);
 }
 
 /* ---------- build ---------- */
