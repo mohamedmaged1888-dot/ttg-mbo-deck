@@ -110,6 +110,65 @@ html.rm #stage{perspective:none}
 .flipnum{display:inline-block;font-weight:700;font-size:16px;letter-spacing:.08em;color:#0A7D71;
   background:#EAF7F5;border-radius:6px;padding:2px 9px 3px;margin-right:12px;vertical-align:2px}
 
+/* ---------- phone / portrait mode ---------- */
+html.mobile, html.mobile body{background:#0B1B2B}
+html.mobile #stage{position:static;width:100%;height:auto;transform:none!important;box-shadow:none;
+  perspective:none;overflow:visible;background:transparent}
+html.mobile .slide{position:static;display:none;width:100%;height:auto;min-height:100vh;overflow:visible}
+html.mobile .slide.active{display:block}
+html.mobile .slide .inner{position:static;display:block;padding:16px 18px 104px}
+html.mobile .slide .bd{display:block;height:auto!important}
+html.mobile .slide *{max-width:100%}
+html.mobile .slide [style*="display:grid"],html.mobile .slide [style*="display:flex"],
+html.mobile .slide .grid,html.mobile .slide .split,html.mobile .slide .revgrid,
+html.mobile .slide .cols,html.mobile .slide .cards,html.mobile .slide .row{display:block!important}
+html.mobile .slide [style*="grid-template-columns"]{grid-template-columns:none!important}
+html.mobile .slide [style*="display:grid"]>*+*,html.mobile .slide [style*="display:flex"]>*+*,
+html.mobile .slide .grid>*+*,html.mobile .slide .split>*+*,html.mobile .slide .revgrid>*+*,
+html.mobile .slide .cards>*+*{margin-top:12px}
+html.mobile .slide table,html.mobile .slide tbody,html.mobile .slide tr,
+html.mobile .slide td,html.mobile .slide th{display:block;width:auto!important;max-width:100%}
+html.mobile .slide td,html.mobile .slide th{padding:9px 0;border:0;border-bottom:1px solid var(--line)}
+html.mobile .slide th{background:none}
+html.mobile .slide .big-n{display:none}
+html.mobile .slide .hd{margin-bottom:12px}
+html.mobile .slide .ft{position:static;margin-top:22px}
+html.mobile .slide .rule{margin-bottom:16px}
+html.mobile .hero .inner,html.mobile .sec-div .inner{position:static;padding:28px 18px 104px}
+html.mobile .hero .gridbg{display:none}
+html.mobile .slide [style*="font-size:11"],html.mobile .slide [style*="font-size:12"],
+html.mobile .slide [style*="font-size:13"]{font-size:13.5px!important}
+html.mobile .slide .small{font-size:16px!important;line-height:1.5}
+html.mobile .slide .body{font-size:17px!important;line-height:1.5}
+html.mobile .slide .h1{font-size:30px!important;line-height:1.22}
+html.mobile .slide .h2{font-size:26px!important;line-height:1.25}
+html.mobile .slide .h3{font-size:21px!important}
+html.mobile .slide .h4{font-size:18px!important}
+html.mobile .slide .card{padding:18px 18px 16px}
+html.mobile .slide .chip{padding:10px 14px;font-size:16px}
+html.mobile #bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:60}
+html.mobile #hint{display:none}
+html.mobile #nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);
+  border-top:1px solid var(--line);z-index:60;box-shadow:0 -8px 24px rgba(15,41,74,.08)}
+html.mobile #nav button{flex:1;height:48px;font-size:19px;border-radius:12px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);font-weight:600}
+html.mobile #nav button#mnotes{flex:0 0 auto;padding:0 16px;font-size:15px}
+html.mobile #notes{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:74vh;
+  transform:translateY(103%);transition:transform .28s cubic-bezier(.2,.8,.2,1);z-index:70;border-radius:16px 16px 0 0}
+html.mobile #notes.open{transform:none}
+html.mobile #ov{position:fixed;inset:0;z-index:80}
+html.mobile .slide .flow{display:block!important}
+html.mobile .slide .flow>*+*{margin-top:10px}
+html.mobile .slide .timerwrap{display:block!important;grid-template-columns:none!important}
+html.mobile .slide .ring{width:min(74vw,300px)!important;height:auto!important;aspect-ratio:1/1;margin:0 auto 20px}
+html.mobile .slide .ring svg{width:100%!important;height:100%!important}
+html.mobile .slide .ring .t{font-size:60px!important}
+html.mobile .slide .ring .u{font-size:12px!important;margin-top:6px}
+html.mobile .slide [style*="font-size:10"]{font-size:13px!important}
+html.mobile .slide [style*="width:400px"]{width:auto!important}
+html.mobile .slide [style*="min-width"]{min-width:0!important}
+
 .st{opacity:0;transform:translateY(14px)}
 .st.on{opacity:1;transform:none;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.3,1)}
 html.rm .st{opacity:1!important;transform:none!important}
